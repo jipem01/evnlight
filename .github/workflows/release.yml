@@ -1,0 +1,71 @@
+name: Build and release evnlight
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to create
+        required: true
+        default: v0.1.0
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Build Windows x64
+        shell: msys2 {0}
+        working-directory: native
+        run: |
+          set -eu
+          windres -O coff evnlight.rc -o resources.o
+          g++ -std=c++17 -Os -s -static -municode -mwindows -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 -finput-charset=UTF-8 evnlight.cpp resources.o -o ../evnlight.exe -lwinusb -lcfgmgr32 -lcrypt32 -lshell32 -lgdi32 -ladvapi32
+      - name: Exercise the native entry point
+        shell: python
+        run: |
+          import subprocess
+          def cli(*args):
+              return subprocess.run(["evnlight.exe", "notray", *args], capture_output=True, timeout=20)
+          listed = cli("list-presets")
+          assert listed.returncode == 0 and b"partage" in listed.stdout.splitlines(), listed
+          dry = cli("apply", "partage", "--dry-run")
+          assert dry.returncode == 0 and b"pbp / dp / hdmi2" in dry.stdout, dry
+          assert cli("apply", "absent", "--dry-run").returncode == 1
+      - name: Package portable build
+        shell: pwsh
+        run: |
+          Compress-Archive -Path evnlight.exe,README.md,docs -DestinationPath evnlight-windows-x64.zip
+          Get-FileHash evnlight.exe,evnlight-windows-x64.zip | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evnlight-windows-x64
+          path: |
+            evnlight.exe
+            evnlight-windows-x64.zip
+            SHA256SUMS.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: evnlight-windows-x64
+      - name: Publish tagged Windows build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.version || github.ref_name }}
+        run: gh release create "$TAG" evnlight.exe evnlight-windows-x64.zip SHA256SUMS.txt --target "$GITHUB_SHA" --title "evnlight $TAG" --notes "Version native pour Windows x64. Télécharger evnlight.exe seul ou l’archive portable avec le guide. Modèle testé pour le pilotage USB — Philips Evnia 34M2C5501A."
