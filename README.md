@@ -1,3 +1,4 @@
+[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
 # evnlight
 
 **evnlight** est un client de configuration pour moniteurs Philips Evnia sous Windows. Cette alternative légère à Evnia Precision Center permet de sélectionner les sources, de partager l'écran (PIP et PBP), d’inverser les sources et de régler Ambiglow depuis une seule fenêtre. Un preset peut aussi être appelé depuis la zone de notification, un raccourci clavier ou une commande.
