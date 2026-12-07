@@ -1,0 +1,5 @@
+/evnlight.exe
+/native/build-*/
+/native/*.o
+/native/compilation.log
+/*.zip

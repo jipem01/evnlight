@@ -1,0 +1,58 @@
+{
+  "pc": [
+    "off",
+    "dp",
+    "dp"
+  ],
+  "partage": [
+    "pbp",
+    "dp",
+    "hdmi2"
+  ],
+  "partage-inverse": [
+    "pbp",
+    "hdmi2",
+    "dp"
+  ],
+  "pip": [
+    "pip",
+    "dp",
+    "dp"
+  ],
+  "travail": {
+    "display": [
+      "off",
+      "dp",
+      "dp"
+    ],
+    "ambiglow": {
+      "mode": "static",
+      "color": "white",
+      "intensity": 1
+    }
+  },
+  "jeu": {
+    "display": [
+      "off",
+      "dp",
+      "dp"
+    ],
+    "ambiglow": {
+      "mode": "follow-video",
+      "intensity": 3
+    }
+  },
+  "partage-anime": {
+    "display": [
+      "pbp",
+      "dp",
+      "hdmi2"
+    ],
+    "ambiglow": {
+      "mode": "color-wave",
+      "color": "blue",
+      "intensity": 2,
+      "speed": 1
+    }
+  }
+}
