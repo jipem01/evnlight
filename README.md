@@ -1,8 +1,8 @@
 # evnlight
 
-**evnlight** pilote un moniteur Philips Evnia sous Windows. Cette alternative légère à Evnia Precision Center permet de passer du DisplayPort plein écran au partage DP + HDMI 2, d’inverser les sources ou de régler Ambiglow depuis une seule fenêtre. Un preset peut aussi être appelé depuis la zone de notification, un raccourci clavier ou une commande.
+**evnlight** est un client de configuration pour moniteurs Philips Evnia sous Windows. Cette alternative légère à Evnia Precision Center permet de sélectionner les sources, de partager l'écran (PIP et PBP), d’inverser les sources et de régler Ambiglow depuis une seule fenêtre. Un preset peut aussi être appelé depuis la zone de notification, un raccourci clavier ou une commande.
 
-L’application est écrite en C++17 et utilise Win32 et WinUSB. Un seul exécutable suffit. Sur le PC de test, une version native précédente occupait environ **2,8 Mo au lancement et 3,4 Mo fenêtre ouverte**, valeurs relevées dans le Gestionnaire des tâches. La consommation dépend de la configuration et de la méthode de mesure. Pour limiter le travail CPU au repos, evnlight utilise la boucle de messages Windows et suspend sa lecture périodique dès que la fenêtre est masquée. Les contrôles et les polices sont alors libérés. Aucune mesure chiffrée du CPU n’a été réalisée.
+L’application est écrite en C++17 et utilise Win32 et WinUSB. Elle se veut légère et minimaliste afin de permettre son maintien dans la zone de notfication sans impacter les performances de l'hôte. Sur la configuration de test, l'empreinte mémoire est inférieur à 4Mo. Pour limiter le travail CPU au repos, evnlight utilise la boucle de messages Windows et suspend sa lecture périodique dès que la fenêtre est masquée. Les contrôles et les polices sont alors libérés.
 
 ## Installation
 
@@ -12,7 +12,7 @@ Télécharger `evnlight.exe` depuis [les releases](https://github.com/jipem01/ev
 
 Choisir l’écran USB à gauche. À droite, régler le mode vidéo, les sources et Ambiglow. Les libellés en gras indiquent les changements en attente. **Appliquer à l’écran** devient disponible lorsqu’un réglage diffère du dernier état lu. Une lecture est programmée toutes les 15 secondes pendant que la fenêtre est visible. Les réglages en cours d’édition sont conservés et comparés à la nouvelle lecture. **Lire l’état** recharge immédiatement les réglages du moniteur.
 
-Le sélecteur **Affichage Windows** sert à consulter la résolution et la fréquence configurées pour un affichage. En présence de plusieurs écrans, vérifier séparément l’écran USB piloté et l’affichage Windows consulté. SmartImage et Adaptive-Sync sont lus sur le moniteur lorsqu’ils sont disponibles.
+Le sélecteur **Affichage Windows** sert à consulter la résolution et la fréquence configurées pour un affichage. En présence de plusieurs écrans, vérifier séparément l’écran USB piloté et l’affichage Windows consulté (affichage multiples supporté mais non testé). L'état de SmartImage et Adaptive-Sync sont lus sur le moniteur lorsqu’ils sont disponibles.
 
 ![Fenêtre principale de evnlight](docs/fenetre.png)
 
